@@ -42,8 +42,8 @@ If a server-side error occurs during a call, errors are returned in the resultin
     "restartable": true, // If the job fails from external causes, can it be restarted?
     "depends_on": "", // Not implemented.
     "tags": {"arbitrary": "values"}, // Dictionary of arbitrary job metadata. 
-    "layer": "", // The name of the layer to use. We can likely map this to a Docker image.
-    "vol": "/path" or ["/path1", "/path2", "/path3"], // Name or list of names of volumes to mount.
+    "layer": [{"name": "container"}], // The name of the layer to use. We can likely map this to a Docker image.
+    "vol": [{"name": "/path1"}, {"name": "/path2"}], // List of volumes to mount.
     "env": {"WAT": "WAT"}, // Dictionary of any environment variables that should be set in the shell.
     "result_source": "stdout", // Source of the result: "stdout" by default, may be "file:{path}"
     "result_type": "binary", // Format of the job's result. "binary" means multivacs can't interpret its contents. "pickle" means a pickled Python object.

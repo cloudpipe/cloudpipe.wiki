@@ -182,3 +182,49 @@ All of the result fields may be omitted based on the job's current state. `stdou
 *Response payload*
 
 > Returns a dict that shows the number of jobs that are queued and processing.
+
+## Volume: Create
+
+`POST /volume`
+
+*Request payload*
+
+```javascript
+{
+  "name": "crap", // Identifier for the volume. Must not already exist.
+  "mount_path": "/path", // Path in the container's filesystem to connect this volume.
+  "mount_type": "bind", // Only "bind" is supported. (optional)
+  "description": "my things" // Description of this volume. (optional)
+}
+```
+
+*Response payload*
+
+```javascript
+{
+  "status": "ok"
+}
+```
+
+## Volume: List
+
+`GET /volume`
+
+*Request parameters*
+
+ * `name`: String, or list of strings, to filter results. (optional)
+
+*Response payload*
+
+```javascript
+{
+  "volumes": [{
+    "name": "junkdrawer",
+    "created_at": "2014-01-02 16:17:18.000",
+    "mount_path": "/path",
+    "mount_type": "bind",
+    "size": 1234,
+    "description": "odds and ends",
+  }]
+}
+```

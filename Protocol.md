@@ -122,3 +122,63 @@ All of the result fields may be omitted based on the job's current state. `stdou
   }]
 }
 ```
+
+## Job: Kill
+
+`POST /job/kill`
+
+*Request payload*
+
+```javascript
+{
+  "jid": 1234
+}
+```
+
+*Response payload*
+
+```javascript
+{
+  "status": "ok"
+}
+```
+
+## Job: Kill All
+
+`POST /job/kill_all`
+
+*No request body is necessary.*
+
+*Response payload*
+
+```javascript
+{
+  "status": "ok"
+}
+```
+
+## Job: Queue Stats
+
+`GET /job/queue_stats`
+
+*No request parameters are accepted.*
+
+*Response payload*
+
+```javascript
+{
+  "stats": {
+    // "A dict that shows the number of jobs that are queued and processing."
+  }
+}
+```
+
+## Job: Invoice
+
+`GET /invoice/{account}`
+
+*No request parameters are accepted.*
+
+*Response payload*
+
+> Returns a dict that shows the number of jobs that are queued and processing.

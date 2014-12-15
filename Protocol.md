@@ -1,0 +1,49 @@
+This is ongoing documentation resulting from reverse-engineering the PiCloud/Multivac API by examination of the [multivac](https://pypi.python.org/pypi/multyvac/0.5.0) client.
+
+# Authentication
+
+Multivac uses HTTP basic authentication using an API key identifier and API key as credentials. These may be specified in the client with:
+
+```python
+multivac.set_key(api_key='username', api_secret_key='1234567', api_url='https://rhocloud.com/api')
+```
+
+# Routes
+
+## Job: Submit
+
+`POST /job`
+
+*Request payload*
+
+```javascript
+{
+  "jobs": [{
+    "cmd": "string", // The shell command to execute.
+    "name": "string", // The string name to give the job.
+    "core": "", // The core to use.
+    "multicore": 1, // The number of cores to assign to the job.
+    "profile": "", // Not implemented.
+    "restartable": true, // If the job fails from external causes, can it be restarted?
+    "depends_on": "", // Not implemented.
+    "tags": {"arbitrary": "values"}, // Dictionary of arbitrary job metadata. 
+    "layer": "", // The name of the layer to use. We can likely map this to a Docker image.
+    "vol": "/path" or ["/path1", "/path2", "/path3"], // Name or list of names of volumes to mount.
+    "env": {"WAT": "WAT"}, // Dictionary of any environment variables that should be set in the shell.
+    "result_source": "source", // Source of the result: stdout by default, may be "file:{path}"
+    "result_type": "binary", // Format of the job's result. Binary means multivacs can't interpret its contents.
+    "max_runtime": 123, // Maximum lifetime (in minutes) of the job
+    "stdin": "base64-encoded" // Standard input that should be piped into the job
+  }]
+}
+```
+
+Omit null entries from the map entirely.
+
+*Response*
+
+```javascript
+{
+  "jids": [1, 2, 3] // List of job IDs
+}
+```

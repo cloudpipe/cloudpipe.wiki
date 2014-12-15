@@ -1,5 +1,7 @@
 This is ongoing documentation resulting from reverse-engineering the PiCloud/Multivac API by examination of the [multivac](https://pypi.python.org/pypi/multyvac/0.5.0) client.
 
+[[_TOC_]]
+
 # Authentication
 
 Multivac uses HTTP basic authentication using an API key identifier and API key as credentials. These may be specified in the client with:

@@ -35,9 +35,9 @@ If a server-side error occurs during a call, errors are returned in the resultin
 {
   "jobs": [{
     "cmd": "string", // The shell command to execute.
-    "name": "string", // The string name to give the job.
-    "core": "", // The core to use.
-    "multicore": 1, // The number of cores to assign to the job.
+    "name": "string", // The string name to give the job. (default: null)
+    "core": "c1", // The core to use. (default: "c1")
+    "multicore": 1, // The number of cores to assign to the job. (default: 1)
     "profile": "", // Not implemented.
     "restartable": true, // If the job fails from external causes, can it be restarted?
     "depends_on": "", // Not implemented.
@@ -45,15 +45,23 @@ If a server-side error occurs during a call, errors are returned in the resultin
     "layer": "", // The name of the layer to use. We can likely map this to a Docker image.
     "vol": "/path" or ["/path1", "/path2", "/path3"], // Name or list of names of volumes to mount.
     "env": {"WAT": "WAT"}, // Dictionary of any environment variables that should be set in the shell.
-    "result_source": "source", // Source of the result: stdout by default, may be "file:{path}"
-    "result_type": "binary", // Format of the job's result. Binary means multivacs can't interpret its contents.
+    "result_source": "stdout", // Source of the result: "stdout" by default, may be "file:{path}"
+    "result_type": "binary", // Format of the job's result. "binary" means multivacs can't interpret its contents. "pickle" means a pickled Python object.
     "max_runtime": 123, // Maximum lifetime (in minutes) of the job
     "stdin": "base64-encoded" // Standard input that should be piped into the job
   }]
 }
 ```
 
-Omit null entries from the map entirely.
+Omit null entries from the map entirely. When used to submit a Python job, the following values are used:
+
+ * A *volume* called `/pymodules` is used to store any imported modules used by the job.
+ * *stdin* is set to a pickled tuple of the function call: `(f, args, kwargs)`.
+ * *result_source* is set to `file:/tmp/.result`
+ * *result_type* is set to `"pickle"`
+ * `PYTHONPATH` is added to *env* if one isn't provided, adding at least `pymodules`.
+ * *tags* is bootstrapped to at contain at least `"fname"` mapped to the name of the function, elided with "..." if it's longer than 100 characters.
+ * *cmd* is set to `python -m multivacinit.pybootstrap`.
 
 *Response*
 

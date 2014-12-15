@@ -8,6 +8,21 @@ Multivac uses HTTP basic authentication using an API key identifier and API key 
 multivac.set_key(api_key='username', api_secret_key='1234567', api_url='https://rhocloud.com/api')
 ```
 
+# Error Handling
+
+If a server-side error occurs during a call, errors are returned in the resulting JSON structure:
+
+```javascript
+{
+  "error": {
+    "code": "", // An internal identifier for the error.
+    "message": "", // Human-readable description of what screwed up.
+    "hint": "", // (optional) Hint describing possible corrective action.
+    "retry": false // (optional) If true, indicate that the call may be safely retried.
+  }
+}
+```
+
 # Routes
 
 ## Job: Submit

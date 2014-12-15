@@ -70,3 +70,55 @@ Omit null entries from the map entirely. When used to submit a Python job, the f
   "jids": [1, 2, 3] // List of job IDs
 }
 ```
+
+## Job: List
+
+This request is also used to update the status of an individual job, by providing a single job ID.
+
+`GET  /job`
+
+*Request parameters*
+
+ * `jid`: Job ID or list of job IDs
+ * `name`: Job name or list of job names
+ * `limit`: Maximum number of jobs to return
+ * `before`: Only jobs created before this jid are returned
+ * `after`: Only jobs created after this jid are returned
+ * `status`: Only jobs with this status or statuses are returned
+
+*Response*
+
+All of the result fields may be omitted based on the job's current state. `stdout` and `stderr` are updated in real-time.
+
+```javascript
+{
+  "jobs": [{
+    "started_at": "2014-01-02 16:17:18.000",
+    "finished_at": "2014-01-02 16:17:18.000",
+    "created_at": "2014-01-02 16:17:18.000",
+    "status": "", // Job status: "waiting", "queued", "processing"; "done", "error", "killed", "stalled"
+   "result": "", // Job result
+   "return_code": "",
+   "runtime": 123,
+   "queue_delay": 123,
+   "overhead_delay": 123,
+   "collected": {
+     "cputime_user": 123,
+     "cputime_system": 123,
+     "memory_failcnt": 123,
+     "memory_max_usage": 123,
+     "ports": 123,
+   },
+  "stderr": "",
+  "stdout": "",
+
+    // Same as job submission
+    "cmd": "string",
+    "core": "c1",
+    "multicore": 1,
+    "tags": {},
+    "result_type": "binary",
+    "max_runtime": 123,
+  }]
+}
+```

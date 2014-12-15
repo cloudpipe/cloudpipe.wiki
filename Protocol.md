@@ -228,3 +228,45 @@ All of the result fields may be omitted based on the job's current state. `stdou
   }]
 }
 ```
+
+## Volume: Mkdir
+
+`PUT /volume/{name}/mkdir`
+
+*Request payload*
+
+```javascript
+{
+  "path": "{path}"
+}
+```
+
+*Response payload*
+
+```javascript
+{
+  "status": "ok"
+}
+```
+
+## Volume: Put Contents
+
+`PUT /volume/{name}`
+
+*Request payload*
+
+File contents and target paths are uploaded as multipart/form-data.
+
+```javascript
+{
+  "file_mode": "0755" // Destination file mode in octal
+}
+```
+
+*Response payload*
+
+```javascript
+{
+  "status": "ok"
+}
+```

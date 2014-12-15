@@ -97,20 +97,20 @@ All of the result fields may be omitted based on the job's current state. `stdou
     "finished_at": "2014-01-02 16:17:18.000",
     "created_at": "2014-01-02 16:17:18.000",
     "status": "", // Job status: "waiting", "queued", "processing"; "done", "error", "killed", "stalled"
-   "result": "", // Job result
-   "return_code": "",
-   "runtime": 123,
-   "queue_delay": 123,
-   "overhead_delay": 123,
-   "collected": {
-     "cputime_user": 123,
-     "cputime_system": 123,
-     "memory_failcnt": 123,
-     "memory_max_usage": 123,
-     "ports": 123,
-   },
-  "stderr": "",
-  "stdout": "",
+    "result": "", // Job result
+    "return_code": "",
+    "runtime": 123,
+    "queue_delay": 123,
+    "overhead_delay": 123,
+    "collected": {
+      "cputime_user": 123,
+      "cputime_system": 123,
+      "memory_failcnt": 123,
+      "memory_max_usage": 123,
+      "ports": 123,
+    },
+    "stderr": "",
+    "stdout": "",
 
     // Same as job submission
     "cmd": "string",

@@ -270,3 +270,64 @@ File contents and target paths are uploaded as multipart/form-data.
   "status": "ok"
 }
 ```
+
+## Volume: Get Contents
+
+`GET /volume/{name}`
+
+"Get Contents" returns the metadata and content of a file.
+
+*Request parameters*
+
+ * `path` - Path of the file to retrieve from this volume.
+
+*Response payload*
+
+```javascript
+{
+  "files": [{
+    "contents": "base64 encoded"
+  }]
+}
+```
+
+## Volume: ls
+
+`GET /volume/{name}/ls`
+
+*Request parameters*
+
+ * `path` Path to a directory within the volume.
+
+*Response payload*
+
+```javascript
+{
+  "ls": [{
+    "path": "/path", // Full path to this element
+    "mode": "0755", // Octal mode string
+    "size": 12345, // Filesize in bytes
+    "type": "f", // Type of element (file "f" or directory "d")
+  }]
+}
+```
+
+## Volume: rm
+
+`POST /volume/{name}/rm`
+
+*Request parameters*
+
+ * `path` Relative path in the volume to delete.
+
+*Response payload*
+
+```javascript
+{
+  "status": "ok"
+}
+```
+
+# Synchronization
+
+`sync_up` and `sync_down` work by using the Job API to launch a process that mounts the named volume and runs a Python job on the server - the full command is `python /usr/local/lib/python2.7/dist-packages/multyvacinit/sync.py`. The multivac client then uses regular old `rsync` against that job's port.

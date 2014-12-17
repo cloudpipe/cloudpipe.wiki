@@ -1,11 +1,11 @@
-This is ongoing documentation resulting from reverse-engineering the PiCloud/Multivac API by examination of the [multivac](https://pypi.python.org/pypi/multyvac/0.5.0) client.
+This is ongoing documentation resulting from reverse-engineering the PiCloud/Multyvac API by examination of the [multyvac](https://pypi.python.org/pypi/multyvac/0.5.0) client.
 
 # Authentication
 
-Multivac uses HTTP basic authentication using an API key identifier and API key as credentials. These may be specified in the client with:
+Multyvac uses HTTP basic authentication using an API key identifier and API key as credentials. These may be specified in the client with:
 
 ```python
-multivac.set_key(api_key='username', api_secret_key='1234567', api_url='https://rhocloud.com/api')
+multyvac.config.set_key(api_key='username', api_secret_key='1234567', api_url='https://rhocloud.com/api')
 ```
 
 # Error Handling

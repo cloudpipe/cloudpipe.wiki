@@ -97,7 +97,7 @@ All of the result fields may be omitted based on the job's current state. `stdou
     "finished_at": "2014-01-02 16:17:18.000",
     "created_at": "2014-01-02 16:17:18.000",
     "status": "", // Job status: "waiting", "queued", "processing"; "done", "error", "killed", "stalled"
-    "result": "", // Job result
+    "result": "", // Job result, base64-encoded
     "return_code": "",
     "runtime": 123,
     "queue_delay": 123,

@@ -1,7 +1,7 @@
-# rhocloud
+# cloudpipe
 
-rhocloud (cool icon pending) is server-side implementation of [multivacs](http://docs.multyvac.com/introduction.html), a compute-on-demand framework for Python, that's backed by Docker containers.
+Cloudpipe (cool icon pending) is server-side implementation of [multyvac](http://docs.multyvac.com/introduction.html), a compute-on-demand framework for Python, that's backed by Docker containers.
 
 ## What you'll find here
 
- * [The multivacs protocol](Protocol)
+ * [The multyvac protocol](Protocol)

@@ -1,4 +1,4 @@
-Cloudpipe relies on an external service to perform authentication and user management. It expects to find an HTTPS service running at the endpoint specified by the `PIPE_AUTHSERVICE` endpoint that implements the protocol described here.
+Cloudpipe relies on an external service to perform authentication and user management. It expects to find an HTTPS service running at the endpoint specified by the `PIPE_AUTHSERVICE` endpoint that implements the protocol described here. Cloudpipe will use its configured TLS key and expect the endpoint to be protected by a certificate that's validated by its configured CA certificate.
 
 # Protocol
 

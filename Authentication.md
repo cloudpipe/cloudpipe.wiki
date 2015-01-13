@@ -1,26 +1,16 @@
 Cloudpipe relies on an external service to perform authentication and user management. It expects to find an HTTPS service running at the endpoint specified by the `PIPE_AUTHSERVICE` endpoint that implements the token validation call described here. Cloudpipe will use its configured TLS key and expect the endpoint to be protected by a certificate that's validated by its configured CA certificate.
 
-**[required] GET /**
+**GET /style**
 
-Report which of the optional capabilities described below are supported by this authentication service. The cloudpipe API will, in turn, report these to a UI or other API consumer at the `/v1/auth_service` endpoint along with its address, to allow a frontend to adapt to arbitrary authentication backends.
+Report a string that describes the implementation of the authentication backend. This string will be passed as-is to API consumers at `/v1/auth_service` to provide a clue about other capabilities present at this endpoint.
 
 *Response*
 
-The value of each key is a relative path to the URL that implements each optional capability. Capabilities that are not implemented should omit the respective key.
+A `text/plain` document containing the string that will be provided as the service's "style" attribute.
 
-```javascript
-{
-  "validate": "/validate", // [required] GET to validate an account name and API key.
-  "login": "/login",       // GET to authenticate with a username and password and access current API keys.
-  "genkey": "/apiKey",    // POST here to generate a new API key.
-  "delkey": "/apiKey",    // DELETE here to expire an existing API key.
-  "register": "/account",  // POST to register a new account by account name and password.
-}
-```
+**GET /validate?accountName={name}&apiKey={key}**
 
-Consumers of `/v1/auth_service` should prefer the values of these keys over the paths listed below, which are just suggestions.
-
-**[required] GET /validate?username={username}&token={token}**
+Validate an API key for a specific account.
 
 *Response*
 

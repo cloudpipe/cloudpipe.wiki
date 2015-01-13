@@ -12,8 +12,8 @@ The value of each key is a relative path to the URL that implements each optiona
 {
   "validate": "/validate", // [required] GET to validate an account name and API key.
   "login": "/login",       // GET to authenticate with a username and password and access current API keys.
-  "gentoken": "/token",    // POST here to generate a new API key.
-  "deltoken": "/token",    // DELETE here to expire an existing API key.
+  "genkey": "/apiKey",    // POST here to generate a new API key.
+  "delkey": "/apiKey",    // DELETE here to expire an existing API key.
   "register": "/account",  // POST to register a new account by account name and password.
 }
 ```

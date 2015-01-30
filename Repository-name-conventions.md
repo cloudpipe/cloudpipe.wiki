@@ -16,4 +16,4 @@ For a programming language or environment `${LANGUAGE}`, here are the patterns t
  * **GitHub repository name:** `cloudpipe/runner-${LANGUAGE}`
  * **DockerHub automated build:** `cloudpipe/runner-${LANGUAGE}`
  * **package manager name:** `cloudpipe-runner` *(if applicable)*
- * **executible command:** `cloudpipe-${LANGUAGE}-runner`
+ * **executable command:** `cloudpipe-${LANGUAGE}-runner`
